@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Aniversário da Malu 🎉</title>
+
+<!-- Fontes Google -->
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ====== RESET E GERAL ====== */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html,body { height:100%; }
+  body{
+    font-family: "Quicksand", sans-serif;
+    background: linear-gradient(135deg,#ffefba 0%, #ffd1ff 40%, #ffe4b5 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    color:#2b1a2b;
+    overflow:hidden;
+  }
+
+  /* ====== CONTAINER ====== */
+  .stage{
+    width:100%;
+    max-width:900px;
+    min-height:520px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.4));
+    border-radius:18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    position:relative;
+    padding:36px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    gap:18px;
+  }
+
+  h1{
+    font-family:"Poppins", sans-serif;
+    font-weight:600;
+    font-size:2.4rem;
+    color:#d81b60;
+    text-shadow: 0 6px 18px rgba(216,27,96,0.12);
+  }
+
+  p.subtitle{
+    color:#6a2a46;
+    font-size:1rem;
+    opacity:0.95;
+  }
+
+  /* ====== CAIXA ====== */
+  .gift {
+    position:relative;
+    width:210px;
+    height:150px;
+    perspective:900px;
+    cursor:pointer;
+    margin-top:8px;
+  }
+
+  .gift .lid, .gift .box {
+    position:absolute;
+    left:0; right:0;
+    margin:auto;
+    width:100%;
+    border-radius:12px;
+    transform-style:preserve-3d;
+  }
+
+  .gift .lid {
+    top:0;
+    height:52%;
+    background: linear-gradient(180deg,#ff6f91,#ff9bb3);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+    transform-origin: bottom center;
+    transition: transform 800ms cubic-bezier(.2,.9,.2,1);
+    z-index:5;
+    border-bottom:6px solid rgba(255,255,255,0.1);
+  }
+
+  .gift .box {
+    bottom:0;
+    height:62%;
+    background: linear-gradient(180deg,#ffd36a,#ffb06e);
+    box-shadow: 0 18px 30px rgba(0,0,0,0.18);
+    border:4px solid rgba(255,255,255,0.35);
+    z-index:2;
+  }
+
+  .gift .ribbon {
+    position:absolute;
+    left:50%;
+    top:38%;
+    transform:translate(-50%,-50%);
+    width:20px;
+    height:100%;
+    background: linear-gradient(180deg,#d63c6b,#b11f55);
+    border-radius:8px;
+    z-index:6;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.16);
+  }
+
+  .gift .bow {
+    position:absolute;
+    left:50%;
+    top:18%;
+    transform:translate(-50%,-50%);
+    z-index:7;
+  }
+
+  /* lid aberto */
+  .gift.open .lid {
+    transform: rotateX(160deg) translateY(-6px);
+  }
+
+  /* ====== BALÕES ====== */
+  .balloons {
+    position:absolute;
+    left:50%;
+    bottom:50px;
+    transform:translateX(-50%);
+    width:420px;
+    height:420px;
+    pointer-events:none;
+    overflow:visible;
+    z-index:1;
+  }
+
+  .balloon {
+    position:absolute;
+    bottom:12px;
+    transform-origin:center bottom;
+    animation: floatUp var(--dur) linear forwards;
+    opacity:0;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(0.85); opacity:0; }
+    10% { opacity:1; }
+    100% { transform: translateY(-420px) translateX(var(--x)) scale(1); opacity:0.98; }
+  }
+
+  /* SVG balloon styles are inline in the SVG elements */
+
+  /* ====== MENSAGEM ====== */
+  .message {
+    width:100%;
+    max-width:720px;
+    min-height:84px;
+    text-align:center;
+    font-size:1.05rem;
+    color:#3b2135;
+    padding:18px 20px;
+    border-radius:12px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.32));
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    position:relative;
+    z-index:6;
+  }
+
+  .message .typing {
+    display:inline-block;
+    border-right:2px solid #d81b60;
+    white-space:nowrap;
+    overflow:hidden;
+    animation: blink 1s step-end infinite;
+    font-weight:500;
+  }
+
+  @keyframes blink { 50% { border-color: transparent; } }
+
+  /* ====== CONFETTI (camada) ====== */
+  .confetti-layer {
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    z-index:8;
+  }
+
+  /* ====== INSTRUÇÕES ====== */
+  .hint {
+    font-size:0.9rem;
+    color:#7b4960;
+    opacity:0.9;
+    margin-top:6px;
+  }
+
+  /* ====== RESPONSIVIDADE ====== */
+  @media (min-width:980px){
+    .stage { padding:48px; gap:24px; }
+    h1 { font-size:2.8rem; }
+    .gift { width:260px; height:180px; }
+  }
+
+  @media (max-width:420px){
+    .stage { padding:18px; min-height:580px; gap:10px; }
+    h1 { font-size:1.8rem; }
+    .message { font-size:0.98rem; }
+  }
+
+  /* small decorative pulse for lid when closed */
+  .gift .lid::after{
+    content:"";
+    position:absolute;
+    left:12%;
+    top:8%;
+    width:36%;
+    height:6px;
+    background:rgba(255,255,255,0.18);
+    border-radius:6px;
+    transform:rotate(-6deg);
+  }
+</style>
+</head>
+<body>
+
+  <div class="stage" role="region" aria-label="Surpresa de aniversário para Malu">
+    <h1>Feliz Aniversário, Malu! 🎉</h1>
+    <p class="subtitle">Clique na caixa para abrir a surpresa</p>
+
+    <!-- CAIXA -->
+    <div class="gift" id="gift" aria-pressed="false" tabindex="0">
+      <div class="lid" aria-hidden="true"></div>
+      <div class="ribbon" aria-hidden="true"></div>
+      <!-- bow (simple svg) -->
+      <div class="bow" aria-hidden="true">
+        <svg width="64" height="48" viewBox="0 0 64 48" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(0,2)">
+            <path d="M18 0c8 8 12 14 8 22-4 8-20 6-18-4 2-10 6-18 10-18z" fill="#b11f55"/>
+            <path d="M46 0c-8 8-12 14-8 22 4 8 20 6 18-4-2-10-6-18-10-18z" fill="#d63c6b"/>
+            <circle cx="32" cy="18" r="6" fill="#ffecd9"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="box" aria-hidden="true"></div>
+    </div>
+
+    <!-- BALÕES (serão preenchidos via JS) -->
+    <div class="balloons" id="balloons" aria-hidden="true"></div>
+
+    <!-- MENSAGEM -->
+    <div class="message" id="message" aria-live="polite">
+      <span id="msgText" class="typing"></span>
+    </div>
+
+    <div class="hint">Toque para abrir</div>
+
+    <!-- Confetti layer -->
+    <div class="confetti-layer" id="confetti"></div>
+  </div>
+
+<script>
+  // mensagem romântica (apaixonada, sem exagero)
+  const messageString = "Malu — feliz aniversário! Cada dia ao seu lado confirma o quanto quero estar perto: risos, planos e o seu jeito que me encanta. Hoje celebro você. Te amo.";
+  // element refs
+  const gift = document.getElementById('gift');
+  const balloons = document.getElementById('balloons');
+  const msgText = document.getElementById('msgText');
+  const confettiLayer = document.getElementById('confetti');
+
+  // helper: create an SVG balloon element with random color
+  function makeBalloon(xPercent, delay, dur, scale=1, color="#ff6f91"){
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("width","76");
+    svg.setAttribute("height","98");
+    svg.setAttribute("viewBox","0 0 76 98");
+    svg.classList.add('balloon');
+    svg.style.left = xPercent + "%";
+    svg.style.setProperty('--dur', dur + "s");
+    svg.style.setProperty('--x', (Math.random()*120 - 60) + "px");
+    svg.style.zIndex = 3;
+    // place slightly random horizontal offset and animation delay
+    svg.style.transition = "opacity 200ms";
+    svg.style.animationDelay = delay + "s";
+    svg.style.transform = `scale(${scale})`;
+    svg.innerHTML = `
+      <defs>
+        <radialGradient id="g${Math.floor(Math.random()*10000)}" cx="35%" cy="20%">
+          <stop offset="0%" stop-color="rgba(255,255,255,0.95)"></stop>
+          <stop offset="65%" stop-color="${color}"></stop>
+        </radialGradient>
+      </defs>
+      <g transform="translate(0,6)">
+        <ellipse cx="38" cy="34" rx="28" ry="36" fill="url(#g${Math.floor(Math.random()*10000)})" />
+        <path d="M30 66 C30 72, 46 72, 44 66" stroke="${color}" stroke-width="2" fill="none" />
+        <line x1="38" y1="70" x2="38" y2="90" stroke="#2b1a2b" stroke-opacity="0.15" stroke-width="2"/>
+      </g>
+    `;
+    return svg;
+  }
+
+  // create multiple balloons when opening
+  function spawnBalloons(){
+    balloons.innerHTML = "";
+    const colors = ["#ff6f91","#ffb97a","#ffd36a","#a6e3e9","#b49cff","#ff9bd1"];
+    const count = 10;
+    for(let i=0;i<count;i++){
+      const x = 10 + Math.random()*80; // percent
+      const delay = 0.05 * i + Math.random()*0.6;
+      const dur = 5 + Math.random()*3;
+      const scale = 0.8 + Math.random()*0.6;
+      const color = colors[Math.floor(Math.random()*colors.length)];
+      const b = makeBalloon(x, delay, dur, scale, color);
+      balloons.appendChild(b);
+    }
+  }
+
+  // typing effect for message
+  function typeMessage(text){
+    msgText.textContent = "";
+    msgText.classList.add('typing');
+    let i = 0;
+    const speed = 28; // ms per character
+    clearInterval(typeMessage._interval);
+    typeMessage._interval = setInterval(() => {
+      msgText.textContent = text.slice(0,i);
+      i++;
+      if(i > text.length){
+        clearInterval(typeMessage._interval);
+        msgText.classList.remove('typing');
+      }
+    }, speed);
+  }
+
+  // confetti burst (simple DOM elements)
+  function burstConfetti(){
+    confettiLayer.innerHTML = "";
+    const colors = ["#ffd36a","#ff6f91","#a6e3e9","#b49cff","#ff9bd1","#7ee8a7"];
+    const total = 36;
+    for(let i=0;i<total;i++){
+      const el = document.createElement('div');
+      const w = 8 + Math.random()*10;
+      el.style.width = w + 'px';
+      el.style.height = (w*0.5) + 'px';
+      el.style.background = colors[Math.floor(Math.random()*colors.length)];
+      el.style.position = 'absolute';
+      el.style.left = (45 + Math.random()*10) + '%';
+      el.style.top = '55%';
+      el.style.opacity = 0.95;
+      el.style.borderRadius = '2px';
+      el.style.transform = `translate(-50%,-50%) rotate(${Math.random()*360}deg)`;
+      el.style.zIndex = 9;
+      confettiLayer.appendChild(el);
+      // animate with JS
+      (function(e){
+        const angle = (Math.random()*Math.PI*2);
+        const distance = 100 + Math.random()*260;
+        const dx = Math.cos(angle)*distance;
+        const dy = -Math.abs(Math.sin(angle)*distance) - 60;
+        const rot = (Math.random()*720 - 360);
+        e.animate([
+          { transform: e.style.transform + ' translate(0px, 0px) rotate(0deg)', opacity: 1 },
+          { transform: `translate(${dx}px, ${dy}px) rotate(${rot}deg)`, opacity: 0.1 }
+        ], {
+          duration: 1200 + Math.random()*800,
+          easing: 'cubic-bezier(.2,.8,.2,1)',
+          fill: 'forwards'
+        });
+      })(el);
+      setTimeout(()=> el.remove(), 2600);
+    }
+  }
+
+  // open/close handler
+  function toggleGift(opened){
+    if(opened){
+      gift.classList.add('open');
+      gift.setAttribute('aria-pressed','true');
+      spawnBalloons();
+      burstConfetti();
+      typeMessage(messageString);
+      // trigger small delayed additional confetti and balloon waves
+      setTimeout(()=> { spawnBalloons(); }, 700);
+      setTimeout(()=> { burstConfetti(); }, 900);
+    } else {
+      gift.classList.remove('open');
+      gift.setAttribute('aria-pressed','false');
+      // clear balloons and confetti gently
+      balloons.innerHTML = "";
+      confettiLayer.innerHTML = "";
+      clearInterval(typeMessage._interval);
+      msgText.textContent = "";
+    }
+  }
+
+  // initial state closed
+  let opened = false;
+
+  // click + keyboard accessibility
+  gift.addEventListener('click', () => {
+    opened = !opened;
+    toggleGift(opened);
+  });
+
+  gift.addEventListener('keydown', (ev) => {
+    if(ev.key === 'Enter' || ev.key === ' '){
+      ev.preventDefault();
+      opened = !opened;
+      toggleGift(opened);
+    }
+  });
+
+  // small idle animation pulse on box to invite click (not too distracting)
+  setInterval(()=>{
+    if(!opened){
+      const lid = gift.querySelector('.lid');
+      lid.animate([
+        { transform: 'none' },
+        { transform: 'translateY(-4px) rotateX(2deg)' },
+        { transform: 'none' }
+      ], { duration: 2200, easing: 'ease-in-out' });
+    }
+  }, 3200);
+
+  // optional: allow click on stage to close if clicked outside the gift
+  document.addEventListener('click', (e) => {
+    // if opened and click outside gift, close
+    if(opened && !gift.contains(e.target)){
+      opened = false;
+      toggleGift(false);
+    }
+  });
+</script>
+
+</body>
+</html>
